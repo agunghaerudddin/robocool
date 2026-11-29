@@ -137,5 +137,49 @@ export const getServerTime = async () => {
   }
 };
 
+export const getExpenditureCategories = async () => {
+  try {
+    const res = await axios.get("/api/get/get-expenditure-categories");
+    return res;
+  } catch (error) {
+    console.error("Failed to fetch expenditure categories", error);
+  }
+};
+
+export const getExpenditures = async (params?: {
+  start_date?: string;
+  end_date?: string;
+  category_id?: string;
+}) => {
+  try {
+    const res = await axios.get("/api/get/get-expenditures", { params });
+    return res;
+  } catch (error) {
+    console.error("Failed to fetch expenditures", error);
+  }
+};
+
+export const getOtherIncomes = async (params?: {
+  start_date?: string;
+  end_date?: string;
+}) => {
+  try {
+    const res = await axios.get("/api/create/create-other-income", { params });
+    return res;
+  } catch (error) {
+    console.error("Failed to fetch other incomes", error);
+  }
+};
+
+export const getCashDeposits = async () => {
+  try {
+    const res = await axios.get("/api/create/create-cash-deposit");
+    return res;
+  } catch (error) {
+    console.error("Failed to fetch cash deposits", error);
+  }
+};
+
+
 
 

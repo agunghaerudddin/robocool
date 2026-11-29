@@ -196,4 +196,53 @@ export const createAttendance = async (data: CreateAttendancePayload) => {
   return await axios.post("/api/create/create-attendance", data);
 };
 
+export type ExpenditurePayload = {
+  title: string;
+  amount: number;
+  date?: string;
+  category_id?: string | number | null;
+  description?: string | null;
+  payment_method?: string | null;
+  receipt_url?: string | null;
+};
+
+export const createExpenditure = async (data: ExpenditurePayload) => {
+  return await axios.post("/api/create/create-expenditure", data);
+};
+
+export const deleteExpenditure = async (id: string | number) => {
+  return await axios.delete(`/api/create/create-expenditure?id=${id}`);
+};
+
+export type OtherIncomePayload = {
+  title: string;
+  amount: number;
+  date?: string;
+  description?: string | null;
+  source?: string | null;
+};
+
+export const createOtherIncome = async (data: OtherIncomePayload) => {
+  return await axios.post("/api/create/create-other-income", data);
+};
+
+export const deleteOtherIncome = async (id: string | number) => {
+  return await axios.delete(`/api/create/create-other-income?id=${id}`);
+};
+
+export type CashDepositPayload = {
+  technician_name: string;
+  technician_id?: string | null;
+  total_amount: number;
+  order_count?: number;
+  received_by?: string;
+  order_ids?: (string | number)[];
+  notes?: string | null;
+};
+
+export const recordCashDeposit = async (data: CashDepositPayload) => {
+  return await axios.post("/api/create/create-cash-deposit", data);
+};
+
+
 
