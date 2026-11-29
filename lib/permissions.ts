@@ -28,6 +28,7 @@ export const ROLE_ACCESSIBLE_PAGES: Record<number, string[]> = {
     "/buat-akun",
     "/komisi",
     "/absen",
+    "/data-absen",
   ],
 
   // Role 2: Admin (Operasional & Manajemen)
@@ -41,6 +42,7 @@ export const ROLE_ACCESSIBLE_PAGES: Record<number, string[]> = {
     "/buat-akun",
     "/komisi",
     "/absen",
+    "/data-absen",
   ],
 
   // Role 3: Karyawan (Operasional Lapangan & Order)

@@ -110,6 +110,8 @@ export const getCommissions = async (params?: {
 export const getAttendance = async (params?: {
   user_id?: string;
   date?: string;
+  start_date?: string;
+  end_date?: string;
   limit?: number;
 }) => {
   try {

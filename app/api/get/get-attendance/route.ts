@@ -5,16 +5,18 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const userId = searchParams.get("user_id");
-    const date = searchParams.get("date"); // YYYY-MM-DD
-    const limit = parseInt(searchParams.get("limit") || "10", 10);
+    const date = searchParams.get("date"); // single date YYYY-MM-DD
+    const startDate = searchParams.get("start_date"); // range start YYYY-MM-DD
+    const endDate = searchParams.get("end_date"); // range end YYYY-MM-DD
+    const limit = parseInt(searchParams.get("limit") || "0", 10);
 
     const supabase = createSupabaseAdmin();
 
     let query = supabase
       .from("attendance")
-      .select("*")
+      .select("*, user:users!attendance_user_id_fkey(id, name, email, role)")
       .order("attendance_date", { ascending: false })
-      .order("created_at", { ascending: false });
+      .order("check_in_at", { ascending: false });
 
     if (userId) {
       query = query.eq("user_id", userId);
@@ -22,6 +24,14 @@ export async function GET(req: NextRequest) {
 
     if (date) {
       query = query.eq("attendance_date", date);
+    }
+
+    if (startDate) {
+      query = query.gte("attendance_date", startDate);
+    }
+
+    if (endDate) {
+      query = query.lte("attendance_date", endDate);
     }
 
     if (limit > 0) {
@@ -32,7 +42,23 @@ export async function GET(req: NextRequest) {
 
     if (error) {
       console.error("Failed to fetch attendance:", error);
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      // Fallback query without relation if foreign key name differs
+      let fallbackQuery = supabase
+        .from("attendance")
+        .select("*")
+        .order("attendance_date", { ascending: false });
+
+      if (userId) fallbackQuery = fallbackQuery.eq("user_id", userId);
+      if (date) fallbackQuery = fallbackQuery.eq("attendance_date", date);
+      if (startDate) fallbackQuery = fallbackQuery.gte("attendance_date", startDate);
+      if (endDate) fallbackQuery = fallbackQuery.lte("attendance_date", endDate);
+      if (limit > 0) fallbackQuery = fallbackQuery.limit(limit);
+
+      const { data: fbData, error: fbError } = await fallbackQuery;
+      if (fbError) {
+        return NextResponse.json({ error: fbError.message }, { status: 500 });
+      }
+      return NextResponse.json({ data: fbData });
     }
 
     return NextResponse.json({ data });
